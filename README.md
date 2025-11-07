@@ -1,24 +1,24 @@
-# README
+# Campaignr - Multi-Tenant SaaS Boilerplate
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+## Architecture Decisions
 
-Things you may want to cover:
+### Multi-Tenancy Strategy
+- **Shared Schema with Discriminator**: Chosen for simplicity and cost-efficiency
+- **Row-Level Security**: Postgres policies provide defense-in-depth
+- **Trade-offs**: Considered schema-per-tenant (better isolation) vs shared 
+  (easier maintenance). Chose shared for typical B2B SaaS workload.
 
-* Ruby version
+### Security Layers
+1. Application-level scoping (ActiveRecord default_scope)
+2. Authorization policies (Pundit)
+3. Database constraints (RLS policies)
+4. Request middleware (tenant context injection)
 
-* System dependencies
+### Key Patterns
+- **Service Objects**: Keep controllers thin, business logic testable
+- **Result Monad**: Explicit success/failure handling
+- **Current Context**: Thread-safe tenant scoping
+- **Policy Objects**: Centralized authorization logic
+```
 
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+---
